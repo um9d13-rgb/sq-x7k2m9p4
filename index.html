@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>中小企業経営・政策 予想問題100問｜2026年度版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2b3a; --ink-soft:#54636f; --paper:#f4f5f2; --card:#fff;
+    --line:#dde1dc; --indigo:#22506e; --gold:#e8b23a;
+    --ok:#2e7d5b; --ng:#bd3a2f; --ok-bg:#eef6f1; --ng-bg:#faf0ee; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:"Zen Kaku Gothic New",-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.75;font-size:16px;min-height:100dvh}
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px 64px}
+  header{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff}
+  .head-inner{max-width:640px;margin:0 auto;padding:14px 16px 12px}
+  .head-title{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:17px;letter-spacing:.05em}
+  .head-sub{font-size:12px;opacity:.75;letter-spacing:.04em}
+  .progress-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+  .progress-label{font-size:12px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .bar{flex:1;height:6px;background:rgba(255,255,255,.22);border-radius:3px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:var(--gold);border-radius:3px;transition:width .35s ease}
+
+  /* スタート画面 */
+  .start-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 18px;margin-top:20px}
+  .start-title{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:18px;margin-bottom:4px}
+  .start-lead{font-size:13.5px;color:var(--ink-soft);margin-bottom:18px}
+  .opt-label{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--indigo);margin:16px 0 8px}
+  .opt-grid{display:flex;flex-wrap:wrap;gap:8px}
+  .opt{border:1.5px solid var(--line);background:var(--card);border-radius:999px;
+    padding:8px 14px;font:inherit;font-size:13.5px;font-weight:500;color:var(--ink);cursor:pointer;
+    transition:border-color .15s,background .15s}
+  .opt.on{border-color:var(--indigo);background:var(--indigo);color:#fff;font-weight:700}
+  .start-btn{display:block;width:100%;margin-top:22px;background:var(--indigo);color:#fff;border:none;
+    border-radius:12px;padding:15px;font:inherit;font-size:16px;font-weight:700;letter-spacing:.1em;cursor:pointer}
+  .start-count{font-size:12.5px;color:var(--ink-soft);text-align:center;margin-top:10px}
+
+  /* 問題カード */
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 18px;margin-top:20px;box-shadow:0 1px 3px rgba(28,43,58,.06)}
+  .q-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .q-eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--indigo);
+    border:1px solid var(--indigo);border-radius:999px;padding:2px 12px}
+  .q-cat{font-size:11.5px;color:var(--ink-soft);letter-spacing:.04em}
+  .q-imp{font-size:12px;font-weight:700;color:#b3831c;letter-spacing:.1em;margin-left:auto;white-space:nowrap}
+  .q-imp .dim{color:#ddd3bb}
+  .q-text{font-family:"Shippori Mincho B1",serif;font-weight:600;font-size:17.5px;line-height:1.9}
+  .choices{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+  .choice{position:relative;display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
+    background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 44px 14px 14px;
+    font:inherit;font-size:15px;line-height:1.65;color:var(--ink);cursor:pointer;
+    transition:border-color .15s,background .15s,transform .06s}
+  .choice .key{flex:0 0 26px;height:26px;margin-top:1px;display:grid;place-items:center;
+    border:1.5px solid var(--indigo);border-radius:50%;color:var(--indigo);font-size:13px;font-weight:700}
+  @media (hover:hover){.choice:not([disabled]):hover{border-color:var(--indigo);background:#f7fafc}}
+  .choice:not([disabled]):active{transform:scale(.985)}
+  .choice[disabled]{cursor:default}
+  .choice.is-correct{border-color:var(--ok);background:var(--ok-bg)}
+  .choice.is-correct .key{border-color:var(--ok);color:var(--ok)}
+  .choice.is-wrong{border-color:var(--ng);background:var(--ng-bg)}
+  .choice.is-wrong .key{border-color:var(--ng);color:var(--ng)}
+  .choice.is-dim{opacity:.5}
+  .stamp{position:absolute;right:10px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;
+    border:2.5px solid currentColor;border-radius:50%;font-family:"Shippori Mincho B1",serif;font-weight:800;
+    font-size:15px;transform:scale(1) rotate(-8deg)}
+  .stamp.ok{color:var(--ok)} .stamp.ng{color:var(--ng)}
+  @media (prefers-reduced-motion:no-preference){
+    .stamp{animation:stamp-in .32s cubic-bezier(.2,1.6,.4,1)}
+    @keyframes stamp-in{0%{transform:scale(2.2) rotate(-20deg);opacity:0}
+      60%{transform:scale(.92) rotate(-6deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}
+  }
+  .explain{margin-top:16px;border-radius:12px;padding:16px;border:1px solid;overflow:hidden}
+  .explain.ok{background:var(--ok-bg);border-color:#bfdccd}
+  .explain.ng{background:var(--ng-bg);border-color:#e6c4bf}
+  @media (prefers-reduced-motion:no-preference){
+    .explain{animation:slide-in .3s ease}
+    @keyframes slide-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  }
+  .verdict{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:16px;display:flex;align-items:center;
+    gap:8px;margin-bottom:8px}
+  .explain.ok .verdict{color:var(--ok)} .explain.ng .verdict{color:var(--ng)}
+  .explain-body{font-size:14px;color:var(--ink)}
+  .explain-body b{color:var(--indigo)}
+  .next-btn{display:block;width:100%;margin-top:18px;background:var(--indigo);color:#fff;border:none;border-radius:12px;
+    padding:15px;font:inherit;font-size:16px;font-weight:700;letter-spacing:.08em;cursor:pointer;
+    transition:background .15s,transform .06s}
+  .next-btn:active{transform:scale(.985)}
+  @media (hover:hover){.next-btn:hover{background:#1a3f58}}
+
+  /* 結果画面 */
+  .result-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:32px 20px;margin-top:24px;text-align:center}
+  .result-label{font-size:13px;letter-spacing:.2em;color:var(--ink-soft);font-weight:700}
+  .result-score{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:52px;line-height:1.2;
+    margin:6px 0 2px;font-variant-numeric:tabular-nums}
+  .result-score small{font-size:22px;color:var(--ink-soft);font-weight:600}
+  .result-msg{font-size:14.5px;color:var(--ink-soft);margin-top:8px}
+  .review{margin-top:24px;text-align:left;display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow-y:auto}
+  .review-item{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;padding:10px 12px;border-radius:10px;
+    border:1px solid var(--line)}
+  .review-item .mark{flex:0 0 auto;font-family:"Shippori Mincho B1",serif;font-weight:800;margin-top:1px}
+  .review-item.ok .mark{color:var(--ok)} .review-item.ng .mark{color:var(--ng)}
+  .retry-btn{display:block;width:100%;margin-top:24px;background:none;border:1.5px solid var(--indigo);
+    color:var(--indigo);border-radius:12px;padding:14px;font:inherit;font-size:15px;font-weight:700;
+    letter-spacing:.08em;cursor:pointer}
+  @media (hover:hover){.retry-btn:hover{background:#f2f6f9}}
+  .choice:focus-visible,.next-btn:focus-visible,.retry-btn:focus-visible,.opt:focus-visible,.start-btn:focus-visible{
+    outline:3px solid var(--gold);outline-offset:2px}
+  footer{margin-top:40px;font-size:11.5px;color:var(--ink-soft);text-align:center;line-height:1.9}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-inner">
+    <div class="head-title">中小企業経営・政策　予想問題100問</div>
+    <div class="head-sub">2026年度（令和8年度）試験対応｜購入者限定ページ</div>
+    <div class="progress-row">
+      <span class="progress-label" id="progressLabel">準備中</span>
+      <div class="bar" aria-hidden="true"><i id="progressFill"></i></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <main id="app" aria-live="polite"></main>
+  <footer>
+    本問題集は2025年版中小企業白書・小規模企業白書および2026年7月時点の公表情報に基づく予想問題です。<br>
+    実際の出題を保証するものではありません。本ページの転載・再配布はご遠慮ください。
+  </footer>
+</div>
+
+<script>
+/* =========================================================
+   問題データ（100問）
+   cat: A構造データ・定義 / B動向(白書) / C小規模・共通価値
+        / D政策・取引適正化 / E金融・税制・共済
+   imp: 重要度1〜5 / answer: 正解番号(0始まり)
+========================================================= */
+/*Q-START*/
+const QUESTIONS = [
+// ===== 第1章 構造データ・定義（12問） =====
+{cat:"A",imp:5,q:"わが国の中小企業数（2021年経済センサス活動調査ベース）として、最も適切なものはどれか。",
+choices:["約258.4万者","約336.5万者","約385.3万者","約420.1万者"],answer:1,
+explain:"中小企業数は<b>約336.5万者</b>。数値そのものが選択肢で問われる定番中の定番です。"},
+{cat:"A",imp:5,q:"中小企業が企業全体に占める割合として、最も適切なものはどれか。",
+choices:["約90.7%","約95.7%","約99.7%","約99.9%"],answer:2,
+explain:"中小企業は企業全体の<b>99.7%</b>。「99.9%」のひっかけが定番なので小数第1位まで正確に。"},
+{cat:"A",imp:4,q:"中小企業のうち、小規模企業の数として最も適切なものはどれか。",
+choices:["約185.3万者","約235.3万者","約285.3万者","約325.3万者"],answer:2,
+explain:"小規模企業は<b>約285.3万者</b>。中小企業336.5万者の大部分（約85%）が小規模企業という構造ごと覚えましょう。"},
+{cat:"A",imp:4,q:"小規模企業が企業全体に占める割合として、最も適切なものはどれか。",
+choices:["約69.7%","約74.9%","約84.9%","約94.9%"],answer:2,
+explain:"小規模企業は全体の<b>約84.9%</b>。69.7%（従業者数シェア）・99.7%（企業数シェア）との混同を狙う出題が典型です。"},
+{cat:"A",imp:5,q:"中小企業の従業者数と、従業者総数に占める割合の組み合わせとして、最も適切なものはどれか。",
+choices:["約2,310万人・約6割","約3,310万人・約7割（69.7%）","約3,310万人・約8割（79.7%）","約4,310万人・約7割（69.7%）"],answer:1,
+explain:"中小企業の従業者数は<b>約3,310万人</b>で全体の<b>約7割（69.7%）</b>。「企業数は99.7%だが従業者数では約7割」の対比が頻出。"},
+{cat:"A",imp:5,q:"中小企業の付加価値額が全体に占めるシェアとして、最も適切なものはどれか。",
+choices:["約4割（42.9%）","5割強（52.9%）","約6割（62.9%）","約7割（69.7%）"],answer:1,
+explain:"付加価値額シェアは<b>5割強（52.9%）</b>。「企業数99.7%→従業者数69.7%→付加価値額52.9%」と、実額ベースになるほど下がる流れで記憶。"},
+{cat:"A",imp:5,q:"中小企業基本法における「製造業その他」の中小企業者の定義として、最も適切なものはどれか。",
+choices:["資本金1億円以下または従業員100人以下","資本金3億円以下かつ従業員300人以下","資本金3億円以下または従業員300人以下","資本金5億円以下または従業員500人以下"],answer:2,
+explain:"製造業その他は<b>資本金3億円以下または従業員300人以下</b>。「かつ」ではなく<b>「または」</b>（いずれか一方でよい）が最大のひっかけどころ。"},
+{cat:"A",imp:5,q:"中小企業基本法における「卸売業」の中小企業者の定義として、最も適切なものはどれか。",
+choices:["資本金5,000万円以下または従業員50人以下","資本金5,000万円以下または従業員100人以下","資本金1億円以下または従業員100人以下","資本金1億円以下または従業員50人以下"],answer:2,
+explain:"卸売業は<b>資本金1億円以下または従業員100人以下</b>。「製造3億300人／卸1億100人／小売5千万50人／サービス5千万100人」とセット暗記。"},
+{cat:"A",imp:5,q:"中小企業基本法における中小企業者の定義について、小売業とサービス業の組み合わせとして最も適切なものはどれか。",
+choices:["小売業＝5,000万円・100人／サービス業＝5,000万円・50人","小売業＝5,000万円・50人／サービス業＝5,000万円・100人","小売業＝1億円・50人／サービス業＝5,000万円・100人","小売業＝5,000万円・50人／サービス業＝1億円・100人"],answer:1,
+explain:"小売業＝<b>5,000万円・50人</b>、サービス業＝<b>5,000万円・100人</b>。資本金は同額で<b>従業員数だけ異なる</b>点が最大のひっかけ。"},
+{cat:"A",imp:5,q:"中小企業基本法における「小規模企業者」の定義として、最も適切なものはどれか。",
+choices:["製造業その他＝従業員20人以下、商業・サービス業＝従業員5人以下","製造業その他＝従業員30人以下、商業・サービス業＝従業員10人以下","製造業その他＝従業員20人以下、商業・サービス業＝従業員10人以下","製造業その他＝従業員50人以下、商業・サービス業＝従業員5人以下"],answer:0,
+explain:"小規模企業者は<b>製造業その他20人以下・商業サービス業5人以下</b>。資本金基準はなく<b>従業員数のみで判定</b>（「20・5」で暗記）。"},
+{cat:"A",imp:4,q:"小規模企業者の範囲について、政令により従業員20人以下まで小規模企業者として扱われる業種として、最も適切なものはどれか。",
+choices:["小売業・卸売業","宿泊業・娯楽業","飲食業・理美容業","情報通信業・運輸業"],answer:1,
+explain:"サービス業のうち<b>宿泊業・娯楽業</b>は、政令により従業員<b>20人以下</b>が小規模企業者とされます（原則の5人以下の例外）。頻出のひっかけ知識。"},
+{cat:"A",imp:4,q:"中小企業基本法の中小企業者の判定に関する記述として、最も適切なものはどれか。",
+choices:["資本金基準と従業員基準の両方を満たす必要がある","資本金基準と従業員基準のいずれか一方を満たせばよい","資本金基準のみで判定される","従業員基準のみで判定される"],answer:1,
+explain:"中小企業者は資本金・従業員数の<b>いずれか一方</b>を満たせば該当します。なお小規模企業者は従業員数のみで判定する点との対比も重要。"},
+
+// ===== 第2章 中小企業の動向〈2025年版白書〉（28問） =====
+{cat:"B",imp:5,q:"2025年版中小企業白書の第2部が焦点を当てた、最大のキーワードとして最も適切なものはどれか。",
+choices:["デジタル変革（DX）","経営力","両利きの経営","地域共生"],answer:1,
+explain:"2025年版白書のテーマは<b>「経営力」</b>。第2部「新たな時代に挑む中小企業の経営力と成長戦略」で、経営力と成長戦略（スケールアップ）を分析しました。"},
+{cat:"B",imp:4,q:"2025年版中小企業白書第2部で「経営力」とともに取り上げられた、もう一つの柱として最も適切なものはどれか。",
+choices:["スケールアップへの挑戦","事業再構築への挑戦","グローバルニッチトップへの挑戦","ゼブラ企業への転換"],answer:0,
+explain:"第2部は「中小企業の経営力」と<b>「スケールアップへの挑戦」</b>の二本柱。企業規模拡大にはM&A・イノベーション・海外展開が有効とされました。"},
+{cat:"B",imp:4,q:"2025年版白書が「経営力」を分析した3つの観点の組み合わせとして、最も適切なものはどれか。",
+choices:["財務面・営業面・技術面","個人特性面・戦略策定面・組織人材面","計画面・実行面・評価面","市場面・製品面・人材面"],answer:1,
+explain:"経営力は<b>A個人特性面</b>（交流・学び直し）、<b>B戦略策定面</b>（経営計画・適切な価格設定）、<b>C組織人材面</b>（オープンな経営・人材経営）の3観点で分析されました。"},
+{cat:"B",imp:3,q:"2025年版白書によれば、経営者の成長意欲の醸成に特に有効とされたネットワークの特徴として、最も適切なものはどれか。",
+choices:["同業種かつ地元中心のネットワーク","異業種かつ広域のネットワーク","取引先中心のネットワーク","オンライン限定のネットワーク"],answer:1,
+explain:"<b>「異業種」かつ「広域」</b>のネットワークへの参加が、新たな発想の獲得や成長意欲の醸成につながると分析されました。経営者の学び直し（リスキリング）とセットで頻出。"},
+{cat:"B",imp:4,q:"2025年版白書における「成長の壁」の分析として、売上高100億円以上の企業で特に重要とされた人材の組み合わせはどれか。",
+choices:["補完型人材・後継人材","経営人材・DX人材","営業人材・技術人材","グローバル人材・金融人材"],answer:1,
+explain:"売上高<b>100億円以上</b>では、拡大する組織を経営者と共に支える<b>経営人材やDX人材</b>の確保が重要とされました。「100億円」は成長加速化補助金ともリンクする今年の要注意ワード。"},
+{cat:"B",imp:3,q:"2025年版白書によれば、成長の加速段階にある中小企業で重要とされた取組として、最も適切なものはどれか。",
+choices:["経営者への権限集中による意思決定の迅速化","補完型人材の確保と職務権限の分散による一人経営体制の克服","間接部門の縮小によるコスト削減","同族経営体制の強化"],answer:1,
+explain:"成長の加速段階では、経営者にないスキルを持つ<b>補完型人材</b>の確保と、職務権限の分散による<b>一人経営体制の克服</b>が重要とされました。"},
+{cat:"B",imp:4,q:"2025年版白書が指摘した「金利のある世界」に関する記述として、最も適切なものはどれか。",
+choices:["中小企業の借入金利水準判断DIは1990年代以来の高水準となった","中小企業の借入金利水準判断DIは2006・2007年以来の高水準となった","金利上昇により中小企業の利益は全業種で増加した","中小企業は大企業より有利子資産が多く金利上昇の恩恵を受けやすい"],answer:1,
+explain:"約30年ぶりの利上げ局面で、借入金利水準判断DIは前回利上げ期の<b>2006・2007年以来の高水準</b>に。中小企業は有利子資産が少なく、恩恵を受けにくい構造です。"},
+{cat:"B",imp:4,q:"金利上昇が中小企業に与える影響について、2025年版白書の分析として最も適切なものはどれか。",
+choices:["中小企業は大企業より借入金依存度が低いため影響は小さい","中小企業は大企業より借入金依存度が高く、利益下押しリスクとなる","中小企業の多くは無借金経営のため影響はない","金利上昇は中小企業の利益を一律に押し上げる"],answer:1,
+explain:"中小企業は大企業と比較して<b>借入金依存度が高く</b>、貸出金利上昇は利益の下押しリスク。特に<b>宿泊・飲食業</b>で影響が大きいとされました。"},
+{cat:"B",imp:3,q:"2025年版白書によれば、貸出金利上昇による利益下押しリスクが特に大きいとされた業種はどれか。",
+choices:["建設業","宿泊・飲食業","情報通信業","卸売業"],answer:1,
+explain:"借入金依存度の高い<b>宿泊・飲食業</b>を中心に、金利上昇は大きな利益下押しリスクになると分析されました。"},
+{cat:"B",imp:4,q:"中小企業の業況判断DIに関する2025年版白書の記述として、最も適切なものはどれか。",
+choices:["2023年上半期に約30年ぶりの水準を記録した後、低下し回復も足踏み","コロナ禍以降一貫して上昇を続けている","全業種でコロナ前の水準を大きく上回っている","2024年に過去最低を記録した"],answer:0,
+explain:"業況判断DIは<b>2023年上半期に約30年ぶりの水準</b>を記録した後低下し、回復は足踏み。製造業・建設業はコロナ前の水準より低い状態です。"},
+{cat:"B",imp:4,q:"中小企業の経常利益に関する2025年版白書の記述として、最も適切なものはどれか。",
+choices:["長期的に減少傾向にあり、大企業との差は縮小している","長期的には上昇傾向だが、大企業と比較して伸び悩み、差は拡大している","大企業を上回るペースで増加している","全業種で一様に増加している"],answer:1,
+explain:"経常利益は長期的には上昇傾向にあるものの、<b>大企業との差は拡大</b>。業種別では宿泊・飲食などサービス業で伸び悩んでいます。"},
+{cat:"B",imp:3,q:"円安・輸入物価高が中小企業に与える影響について、2025年版白書の分析として最も適切なものはどれか。",
+choices:["中小企業は輸出比率が高いため円安の恩恵が大きい","中小企業は輸出よりも輸入が多く、負担が大きい","円安は中小企業の収益に影響を与えない","輸入物価は既にコロナ前の水準まで下落した"],answer:1,
+explain:"中小企業は<b>輸出よりも輸入が多い</b>構造のため、円安・輸入物価高の負担が大きいと分析されました。"},
+{cat:"B",imp:5,q:"2024年の企業倒産件数として、最も適切なものはどれか。",
+choices:["約6,000件","約8,500件","10,006件","15,300件"],answer:2,
+explain:"2024年の倒産件数は<b>10,006件</b>で、11年ぶりに1万件を超えました。数値がそのまま問われる可能性が高い今年の最重要データです。"},
+{cat:"B",imp:5,q:"近年の倒産動向に関する2025年版白書の記述として、最も適切なものはどれか。",
+choices:["2009年以降増加を続け、2021年にピークを迎えた","2021年を底に増加傾向に転じ、人手不足や物価高を要因とする倒産が増加している","コロナ禍の資金繰り支援終了後も一貫して減少している","要因別では円高関連倒産が最も増加している"],answer:1,
+explain:"倒産件数は2009年以降減少傾向でしたが<b>2021年を底に増加</b>に転じ、<b>人手不足・物価高</b>を要因とする倒産が増加しています。"},
+{cat:"B",imp:3,q:"2025年版白書によれば、倒産企業を従業員規模別に見た場合に大半を占める規模はどれか。",
+choices:["従業員4人以下","従業員5〜20人","従業員21〜50人","従業員51人以上"],answer:0,
+explain:"倒産企業は従業員<b>「〜4人」の小規模な企業が大半</b>を占めます。倒産増加の中心は小規模層です。"},
+{cat:"B",imp:2,q:"倒産件数と雇用情勢の関係について、2025年版白書の記述として最も適切なものはどれか。",
+choices:["倒産増加に伴い完全失業率も大幅に上昇した","倒産件数は増加したが、完全失業率はおおむね横ばいで推移した","完全失業率は5%を超えた","倒産増加により有効求人倍率が1倍を割った"],answer:1,
+explain:"倒産件数が増加に転じた2022年以降も、完全失業率は<b>おおむね横ばい</b>（2.5〜2.6%程度）で推移。人手不足下の新陳代謝という文脈で語られます。"},
+{cat:"B",imp:5,q:"雇用保険事業年報ベースの2023年度の開業率として、最も適切なものはどれか。",
+choices:["1.9%","3.9%","5.9%","7.9%"],answer:1,
+explain:"2023年度の開業率は<b>3.9%</b>（前年度から横ばい）。廃業率も上昇して<b>3.9%</b>となり、開業率と並びました。"},
+{cat:"B",imp:4,q:"2023年度の開業率・廃業率（雇用保険事業年報ベース）に関する記述として、最も適切なものはどれか。",
+choices:["開業率は上昇し、廃業率は低下した","開業率は横ばいの3.9%、廃業率は上昇して3.9%となった","開業率は10%を超え、欧米並みの水準となった","廃業率は開業率を大きく上回った"],answer:1,
+explain:"開業率は<b>横ばいの3.9%</b>、廃業率は<b>上昇して3.9%</b>。「開業率10%台を目指す」という政策目標と現状の乖離も背景知識として重要です。"},
+{cat:"B",imp:3,q:"わが国の開業率・廃業率の算出に用いられる統計資料として、最も適切なものはどれか。",
+choices:["法人企業統計調査","雇用保険事業年報","経済センサス基礎調査","工業統計調査"],answer:1,
+explain:"白書の開業率・廃業率は厚生労働省<b>「雇用保険事業年報」</b>ベース（雇用関係の成立・消滅で把握）。出典を問う問題も出題実績があります。"},
+{cat:"B",imp:4,q:"2024年の休廃業・解散の動向に関する記述として、最も適切なものはどれか。",
+choices:["約3万件まで減少した","約7万件へと増加した","約15万件と過去最多を更新した","倒産件数を下回った"],answer:1,
+explain:"休廃業・解散件数は2024年に<b>約7万件</b>へと増加。倒産（約1万件）よりはるかに多い「静かな退出」が課題です。"},
+{cat:"B",imp:3,q:"休廃業・解散企業の損益状況に関する2025年版白書の記述として、最も適切なものはどれか。",
+choices:["小規模事業者では赤字の状態で休廃業・解散に至る割合が過半数を占める","小規模事業者の休廃業はほぼすべて黒字廃業である","中規模企業では赤字廃業が9割を占める","損益と休廃業に相関は見られない"],answer:0,
+explain:"<b>小規模事業者では「赤字」での休廃業・解散が過半数</b>（2023年以降）。一方、中規模企業では黒字の割合が再び過半数となっており、規模による違いが問われます。"},
+{cat:"B",imp:3,q:"休廃業・解散企業の経営者年齢に関する2025年版白書の記述として、最も適切なものはどれか。",
+choices:["30代・40代の割合が増加している","70代・80代以上の割合が増加し、平均年齢・ピーク年齢とも上昇傾向にある","経営者年齢と休廃業に関係は見られない","平均年齢は50歳を下回った"],answer:1,
+explain:"休廃業・解散企業では<b>「70代」「80代以上」の割合が増加</b>し、平均年齢・ピーク年齢とも上昇。高齢化と承継の遅れが休廃業増加に直結しています。"},
+{cat:"B",imp:5,q:"中小企業の後継者不在率に関する2025年版白書の記述として、最も適切なものはどれか。",
+choices:["全体として増加傾向にある","全体として減少傾向にあり、60代以上の経営者でも後継者不足の解消が進んでいる","70%を超えて高止まりしている","調査が行われていない"],answer:1,
+explain:"後継者不在率は<b>全体として減少傾向</b>にあり、60代以上でも改善が進んでいます。「不在率は上昇」と逆方向で問うひっかけに注意。"},
+{cat:"B",imp:4,q:"中小企業の経営者年齢に関する2025年版白書の記述として、最も適切なものはどれか。",
+choices:["40歳未満の経営者が過半数を占める","60歳以上の経営者が過半数を占める","経営者の平均年齢は低下傾向にある","80歳以上の経営者が過半数を占める"],answer:1,
+explain:"経営者年齢は平準化が進むものの依然高く、<b>60歳以上が全体の過半数</b>。後継者不在率の改善（減少）とセットで押さえる論点です。"},
+{cat:"B",imp:4,q:"2024年の春季労使交渉（春闘）に関する2025年版白書の記述として、最も適切なものはどれか。",
+choices:["賃上げ率は約30年ぶりの高水準となったが、大企業との差は拡大した","中小企業の賃上げ率が大企業を上回った","賃上げ率はマイナスとなった","賃上げは大企業のみで行われた"],answer:0,
+explain:"2024年春闘は<b>約30年ぶりの賃上げ率</b>を記録した一方、<b>大企業との差は拡大</b>。「高水準だが格差拡大」の両面を押さえましょう。"},
+{cat:"B",imp:4,q:"中小企業の賃上げ余力に関する2025年版白書の記述として、最も適切なものはどれか。",
+choices:["労働分配率は3割程度で賃上げ余力が大きい","労働分配率は既に8割近くにあり、更なる賃上げ余力は乏しい","内部留保が潤沢で賃上げ余力は十分である","労働分配率は大企業より低い水準にある"],answer:1,
+explain:"中小企業の<b>労働分配率は既に8割近く</b>、賃上げ余力は乏しい状況。だからこそ営業利益向上（価格転嫁・生産性向上）による原資創出が必要とされます。"},
+{cat:"B",imp:3,q:"近年の中小企業の賃上げの特徴として、2025年版白書が指摘した内容として最も適切なものはどれか。",
+choices:["業績改善を伴わない「防衛的賃上げ」が増加している","賃上げはすべて業績改善を伴っている","人材確保目的の賃上げは減少している","賃上げを実施する企業は1割に満たない"],answer:0,
+explain:"人手不足による人材確保のため、<b>業績改善なき賃上げ（防衛的賃上げ）</b>が増加。持続的賃上げには収益力向上が不可欠という文脈で出題が予想されます。"},
+{cat:"B",imp:4,q:"2025年版白書が示した、中小企業の今後の経営の方向性として最も適切なものはどれか。",
+choices:["コストカット戦略の更なる徹底","適切な価格設定・価格転嫁と設備投資・デジタル化による労働生産性の向上","雇用削減による利益確保","低価格戦略への回帰"],answer:1,
+explain:"白書は<b>「コストカット戦略は限界」</b>と明言。<b>適切な価格設定・価格転嫁</b>と積極的な<b>設備投資・デジタル化</b>で労働生産性を高める経営への転換を求めています。"},
+
+// ===== 第3章 小規模企業・共通価値（10問） =====
+{cat:"C",imp:3,q:"2025年版小規模企業白書が、小規模事業者の持続的発展に向けて重要とした取組として最も適切なものはどれか。",
+choices:["価格競争による市場シェアの拡大","差別化による独自の強みの創出","事業規模の急速な拡大","商圏の全国展開"],answer:1,
+explain:"事業規模・商圏が限られる小規模事業者には、<b>差別化による独自の強みの創出</b>が重要とされました。"},
+{cat:"C",imp:4,q:"2025年版小規模企業白書のキーワードである「経営の自走化」の内容として、最も適切なものはどれか。",
+choices:["支援機関に依存せず一切の外部相談を行わないこと","経営計画の策定等を通じ、経営の振り返りと改善のサイクルを自ら回せるようになること","経営者が単独ですべての業務を行うこと","自動化設備の導入により無人経営を実現すること"],answer:1,
+explain:"<b>「経営の自走化」</b>とは、経営計画策定等を通じて経営者のリテラシーを高め、<b>振り返りと改善のサイクル</b>を自ら回せるようになること。今年の小規模白書の目玉ワードです。"},
+{cat:"C",imp:3,q:"2025年版小規模企業白書が小規模事業者に期待した役割として、最も適切なものはどれか。",
+choices:["グローバルサプライチェーンの中核","地域の社会課題解決事業の担い手","大企業の下請としての専属的役割","金融仲介機能の担い手"],answer:1,
+explain:"小規模事業者には、地域コミュニティ・経済の担い手として<b>地域の社会課題解決事業</b>を担うビジネスの推進が期待されています。"},
+{cat:"C",imp:3,q:"2025年版中小企業白書第1部第2章で扱われた、中小企業に求められる「共通価値」の4テーマの組み合わせとして最も適切なものはどれか。",
+choices:["GX・サーキュラーエコノミー・経済安全保障と人権尊重・BCP","DX・GX・SDGs・ESG","脱炭素・観光振興・農商工連携・輸出促進","健康経営・働き方改革・ダイバーシティ・コンプライアンス"],answer:0,
+explain:"共通価値の4テーマは<b>①GX（脱炭素）②サーキュラーエコノミー③経済安全保障・人権尊重④BCP</b>。新しい切り口なので要注意です。"},
+{cat:"C",imp:3,q:"GX（グリーントランスフォーメーション）に関連して、わが国が2050年までの実現を目指すものとして最も適切なものはどれか。",
+choices:["プライマリーバランスの黒字化","カーボンニュートラル","完全循環型経済","エネルギー自給率100%"],answer:1,
+explain:"わが国は<b>2050年カーボンニュートラル</b>を宣言。サプライチェーン全体での脱炭素要請が中小企業にも及ぶ点が白書で扱われました。"},
+{cat:"C",imp:2,q:"サーキュラーエコノミー（循環経済）の説明として、最も適切なものはどれか。",
+choices:["大量生産・大量消費を前提に廃棄物処理を高度化する経済","資源投入量・消費量を抑えつつ、製品・資源の価値を可能な限り長く保全・活用する経済","国内資源のみで完結する自給自足経済","金融資産の循環を促進する経済"],answer:1,
+explain:"サーキュラーエコノミーは、従来の3Rの延長にとどまらず、<b>資源投入・消費を抑えながら製品や資源の価値を長く保全・活用</b>する経済システムです。"},
+{cat:"C",imp:4,q:"BCP（事業継続計画）の説明として、最も適切なものはどれか。",
+choices:["企業の中期経営計画の別称","自然災害等の緊急事態に、事業資産の損害を最小限にとどめ、中核事業の継続・早期復旧を可能とするための計画","倒産時の清算手続を定めた計画","事業承継の手順を定めた計画"],answer:1,
+explain:"BCPは緊急時に<b>中核事業の継続・早期復旧</b>を図る計画。中小企業の策定率の低さが白書で繰り返し指摘されています。"},
+{cat:"C",imp:5,q:"中小企業の防災・減災の事前対策に関する計画を国が認定する「事業継続力強化計画」の認定主体として、最も適切なものはどれか。",
+choices:["都道府県知事","市区町村長","経済産業大臣","内閣総理大臣"],answer:2,
+explain:"事業継続力強化計画は<b>経済産業大臣</b>が認定します（中小企業強靱化法）。認定主体の入れ替え問題が定番です。"},
+{cat:"C",imp:3,q:"事業継続力強化計画の認定を受けた中小企業が受けられる支援として、最も適切でないものはどれか。",
+choices:["低利融資などの金融支援","防災・減災設備に対する税制措置","補助金の審査における加点","法人税の全額免除"],answer:3,
+explain:"認定のメリットは<b>金融支援・税制措置（特別償却）・補助金加点</b>など。「法人税の全額免除」のような過大な支援は存在しません。"},
+{cat:"C",imp:4,q:"小規模企業振興基本法に関する記述として、最も適切なものはどれか。",
+choices:["小規模企業の成長発展のみを基本原則としている","事業の持続的発展を基本原則として位置づけている","小規模企業基本計画の策定は任意である","対象は製造業の小規模企業に限られる"],answer:1,
+explain:"小規模企業振興基本法は、成長発展のみならず<b>「事業の持続的発展」</b>を基本原則に位置づけ、政府に<b>小規模企業振興基本計画</b>の策定を義務づけています。"},
+
+// ===== 第4章 中小企業政策・取引適正化（30問） =====
+{cat:"D",imp:5,q:"2026年1月1日に施行された、下請代金支払遅延等防止法（下請法）の改正後の法律の通称として最も適切なものはどれか。",
+choices:["中小取引公正化法","中小受託取引適正化法（取適法）","下請取引振興法","受託事業者保護法"],answer:1,
+explain:"下請法は改正され、2026年1月1日から<b>「中小受託取引適正化法（通称：取適法）」</b>として施行。今年度試験の最大の目玉論点です。"},
+{cat:"D",imp:5,q:"取適法における用語の変更として、最も適切なものはどれか。",
+choices:["「親事業者」は「元請事業者」に変更された","「親事業者」は「委託事業者」に、「下請事業者」は「中小受託事業者」に変更された","「下請事業者」は「協力事業者」に変更された","用語の変更は行われていない"],answer:1,
+explain:"上下関係を連想させる用語が見直され、親事業者→<b>委託事業者</b>、下請事業者→<b>中小受託事業者</b>、下請代金→<b>製造委託等代金</b>に変更されました。"},
+{cat:"D",imp:4,q:"取適法で新たに追加された適用対象の判定基準として、最も適切なものはどれか。",
+choices:["売上高基準","従業員数基準（製造委託等300人・役務提供委託等100人）","資本金基準（従来はなかった）","業歴基準"],answer:1,
+explain:"従来の資本金基準に加え<b>従業員数基準</b>（製造委託等300人、役務提供委託等100人）が追加。減資による法逃れを防ぐ趣旨です。"},
+{cat:"D",imp:4,q:"取適法で新たに対象取引に追加された類型として、最も適切なものはどれか。",
+choices:["建設工事の請負","特定運送委託","不動産の賃貸借","労働者派遣"],answer:1,
+explain:"物品の運送を委託する<b>「特定運送委託」</b>が新たに追加。荷待ち・荷役の無償強要など物流分野の問題への対応です。なお建設工事の請負は建設業法で規律されるため対象外。"},
+{cat:"D",imp:5,q:"取適法で新たに禁止行為とされた内容として、最も適切なものはどれか。",
+choices:["中小受託事業者からの価格協議の求めに応じず、一方的に代金を決定すること","委託事業者が価格交渉に応じること","中小受託事業者が値上げを要請すること","書面に代えて電磁的方法で発注内容を通知すること"],answer:0,
+explain:"<b>協議に応じない一方的な代金決定</b>が新たに禁止されました。価格転嫁を進めるための「構造的な価格転嫁」実現が改正の狙いです。"},
+{cat:"D",imp:4,q:"取適法における代金の支払手段に関する記述として、最も適切なものはどれか。",
+choices:["手形払は従来どおり認められている","支払手段としての手形払が禁止され、電子記録債権等も支払期日までに満額を得ることが困難なものは禁止された","現金払が禁止された","支払手段に関する規制はすべて撤廃された"],answer:1,
+explain:"<b>手形払は禁止</b>。電子記録債権・ファクタリング等も、支払期日までに代金相当額の<b>満額</b>を得ることが困難なものは禁止されました。"},
+{cat:"D",imp:4,q:"取適法（旧下請法）における代金の支払期日に関する記述として、最も適切なものはどれか。",
+choices:["物品等を受領した日から起算して60日以内のできる限り短い期間内に定める","検査完了日から90日以内に定める","納品月の翌々月末までに定める","当事者の合意があれば制限はない"],answer:0,
+explain:"支払期日は検査の有無を問わず<b>受領日から60日以内</b>のできる限り短い期間内に定める必要があります。改正後も維持された基本ルールです。"},
+{cat:"D",imp:3,q:"取適法とフリーランス・事業者間取引適正化等法（フリーランス法）の両方に違反する行為が行われた場合の適用関係として、最も適切なものはどれか。",
+choices:["取適法が常に優先適用される","原則としてフリーランス法が優先適用される","両法が重複して適用され罰則も二重となる","いずれも適用されない"],answer:1,
+explain:"中小受託事業者がフリーランス（特定受託事業者）にも該当する場合、原則として<b>フリーランス法が優先適用</b>されます。"},
+{cat:"D",imp:2,q:"取適法における執行体制の強化（面的執行）の内容として、最も適切なものはどれか。",
+choices:["都道府県知事に勧告権限を付与した","事業所管省庁に指導・助言権限を付与した","警察庁に捜査権限を付与した","執行権限を公正取引委員会に一元化した"],answer:1,
+explain:"公取委・中小企業庁に加え<b>事業所管省庁にも指導・助言権限</b>を付与し、複数省庁が連携して監視する「面的執行」体制となりました。"},
+{cat:"D",imp:3,q:"「パートナーシップ構築宣言」の説明として、最も適切なものはどれか。",
+choices:["サプライチェーン全体の共存共栄と取引適正化に取り組むことを企業の代表者名で宣言する取組","労働組合と経営者の間で締結する協定","下請事業者が親事業者に提出する誓約書","金融機関と企業の間の融資契約"],answer:0,
+explain:"<b>パートナーシップ構築宣言</b>は、代表者名でサプライチェーンの共存共栄・取引適正化への取組を宣言・公表する仕組み。補助金の加点要素にもなっています。"},
+{cat:"D",imp:3,q:"中小企業の価格転嫁を促進するため、国が「価格交渉促進月間」として設定している月の組み合わせとして最も適切なものはどれか。",
+choices:["1月・7月","3月・9月","4月・10月","6月・12月"],answer:1,
+explain:"価格交渉促進月間は<b>毎年3月と9月</b>。フォローアップ調査の結果に基づき、状況の芳しくない発注企業には指導・助言が行われます。"},
+{cat:"D",imp:5,q:"中小企業等経営強化法に基づく「経営革新計画」の承認主体として、最も適切なものはどれか。",
+choices:["市区町村長","都道府県知事等","中小企業庁長官","商工会議所会頭"],answer:1,
+explain:"経営革新計画は<b>都道府県知事等</b>が承認します。経営力向上計画（事業所管大臣）・先端設備等導入計画（市区町村）との認定主体の入れ替えが定番のひっかけ。"},
+{cat:"D",imp:4,q:"経営革新計画の数値目標に関する記述として、最も適切なものはどれか。",
+choices:["売上高が年率10%以上伸びる計画であること","付加価値額または一人当たり付加価値額が年率平均3%以上、かつ給与支給総額が年率平均1.5%以上伸びる計画であること","経常利益が年率5%以上伸びる計画であること","従業員数が毎年増加する計画であること"],answer:1,
+explain:"経営革新計画（3〜5年）は<b>付加価値額等が年率平均3%以上</b>かつ<b>給与支給総額が年率平均1.5%以上</b>伸びる計画が要件。「3%・1.5%」のセットで暗記。"},
+{cat:"D",imp:4,q:"中小企業等経営強化法に基づく「経営力向上計画」の認定主体として、最も適切なものはどれか。",
+choices:["都道府県知事","事業分野別の主務大臣（事業所管大臣）","市区町村長","日本商工会議所"],answer:1,
+explain:"経営力向上計画は<b>事業所管大臣</b>が認定。経営革新計画（都道府県知事等）との対比で覚えましょう。"},
+{cat:"D",imp:4,q:"「先端設備等導入計画」の認定主体として、最も適切なものはどれか。",
+choices:["経済産業大臣","都道府県知事","市区町村","税務署長"],answer:2,
+explain:"先端設備等導入計画は<b>市区町村</b>が認定し、認定を受けた設備には<b>固定資産税の特例</b>が適用されます。固定資産税が市町村税であることと関連づけると忘れません。"},
+{cat:"D",imp:3,q:"中小企業等経営強化法に基づく計画と認定主体の組み合わせとして、最も適切なものはどれか。",
+choices:["経営革新計画＝市区町村／経営力向上計画＝都道府県知事","経営革新計画＝都道府県知事等／経営力向上計画＝事業所管大臣／先端設備等導入計画＝市区町村","すべて経済産業大臣が認定する","すべて中小企業基盤整備機構が認定する"],answer:1,
+explain:"<b>経営革新＝都道府県知事等、経営力向上＝事業所管大臣、先端設備＝市区町村</b>。3点セットの総合問題として出題される可能性が高い論点です。"},
+{cat:"D",imp:4,q:"「ものづくり・商業・サービス生産性向上促進補助金（ものづくり補助金）」の主な支援対象として、最も適切なものはどれか。",
+choices:["店舗の家賃補助","革新的な製品・サービスの開発等に必要な設備投資","従業員の給与支払","既存設備の修繕費用"],answer:1,
+explain:"ものづくり補助金は<b>革新的な製品・サービス開発等のための設備投資</b>を支援。運転資金や単純更新は対象外です。"},
+{cat:"D",imp:5,q:"「小規模事業者持続化補助金」に関する記述として、最も適切なものはどれか。",
+choices:["都道府県の経営指導を受けて研究開発に取り組む事業を支援する","商工会・商工会議所の支援を受けて経営計画を作成し、販路開拓等に取り組む小規模事業者を支援する","金融機関の融資を受けることが申請の条件である","大企業も申請できる"],answer:1,
+explain:"持続化補助金は<b>商工会・商工会議所の支援</b>を受けて経営計画を作成し、<b>販路開拓等</b>に取り組む小規模事業者を支援します。「商工会・商工会議所」がキーワード。"},
+{cat:"D",imp:3,q:"「IT導入補助金」の主な支援内容として、最も適切なものはどれか。",
+choices:["ITエンジニアの人件費","業務効率化・DXに向けたITツール（ソフトウェア等）の導入費用","パソコン教室の受講料","自社開発システムの研究開発費"],answer:1,
+explain:"IT導入補助金は<b>ITツールの導入費用</b>を支援。インボイス対応の会計ソフト等を支援する枠もあり、労働生産性向上が目的です。"},
+{cat:"D",imp:3,q:"「中小企業省力化投資補助金」のカタログ注文型に関する記述として、最も適切なものはどれか。",
+choices:["個別にオーダーメイドで開発する設備のみが対象である","カタログに登録された省力化製品（ロボット等の汎用製品）を選んで導入する方式である","対象は製造業に限られる","補助率は10割である"],answer:1,
+explain:"カタログ注文型は、あらかじめ登録された<b>カタログから省力化製品を選んで導入</b>する方式。人手不足対応の省力化投資を簡易な手続で支援します。"},
+{cat:"D",imp:3,q:"「中小企業成長加速化補助金」の申請要件に関連するものとして、最も適切なものはどれか。",
+choices:["売上高100億円を目指す旨の宣言（100億宣言）","輸出比率50%以上の実績","上場企業であること","創業10年以内であること"],answer:0,
+explain:"成長加速化補助金は<b>売上高100億円を目指す宣言</b>を行う成長志向の中小企業の大規模投資を支援する新しい補助金。白書の「成長の壁」「100億円企業」の政策版です。"},
+{cat:"D",imp:5,q:"法人版事業承継税制の特例措置に関する記述として、最も適切なものはどれか。",
+choices:["対象株式は総株式数の3分の2まで、納税猶予割合は80%である","対象株式は全株式、納税猶予割合は100%である","対象は相続税のみで贈与税は対象外である","猶予された税額は10年後に必ず納付する必要がある"],answer:1,
+explain:"特例措置は<b>全株式・猶予割合100%</b>（一般措置は3分の2・80%）。贈与税・相続税の両方が対象です。特例と一般の数値比較が定番論点。"},
+{cat:"D",imp:4,q:"法人版事業承継税制の特例措置の適用期限として、最も適切なものはどれか。",
+choices:["2026年12月31日まで","2027年12月31日まで","2030年3月31日まで","期限の定めはない"],answer:1,
+explain:"特例措置の適用期限は<b>2027年12月31日</b>。特例承継計画の提出期限（2026年3月31日）とセットで問われます。"},
+{cat:"D",imp:4,q:"経営承継円滑化法における遺留分に関する民法特例の内容として、最も適切なものはどれか。",
+choices:["除外合意と固定合意","放棄合意と縮小合意","猶予合意と免除合意","分割合意と統合合意"],answer:0,
+explain:"遺留分特例は、自社株式を遺留分算定基礎財産から除外する<b>除外合意</b>と、価額を合意時に固定する<b>固定合意</b>の2類型です。"},
+{cat:"D",imp:3,q:"遺留分に関する民法特例の適用手続として、最も適切なものはどれか。",
+choices:["家庭裁判所の許可のみで足りる","経済産業大臣の確認と家庭裁判所の許可の両方が必要である","都道府県知事の認定のみで足りる","公証人の認証のみで足りる"],answer:1,
+explain:"推定相続人全員の合意の後、<b>経済産業大臣の確認→家庭裁判所の許可</b>という2段階の手続が必要。順序・主体の入れ替えに注意。"},
+{cat:"D",imp:4,q:"「事業承継・引継ぎ支援センター」に関する記述として、最も適切なものはどれか。",
+choices:["全国10か所の主要都市のみに設置されている","全47都道府県に設置され、親族内承継から第三者承継（M&A）まで一元的に支援する","民間M&A仲介会社が運営している","支援対象は上場企業に限られる"],answer:1,
+explain:"事業承継・引継ぎ支援センターは<b>全47都道府県</b>に設置された公的相談窓口。親族内承継とM&A支援を一元化した経緯も背景知識として重要です。"},
+{cat:"D",imp:3,q:"「中小企業活性化協議会」の説明として、最も適切なものはどれか。",
+choices:["中小企業の収益力改善・事業再生・再チャレンジを一元的に支援する公的機関で、各都道府県に設置されている","中小企業の輸出振興を専門とする機関である","中小企業の労働争議を仲裁する機関である","創業希望者への融資を直接行う機関である"],answer:0,
+explain:"中小企業活性化協議会は<b>収益力改善・事業再生・再チャレンジ</b>を支援する公的機関（各都道府県）。旧・再生支援協議会等が統合されたものです。"},
+{cat:"D",imp:4,q:"「よろず支援拠点」の説明として、最も適切なものはどれか。",
+choices:["国が各都道府県に設置した、中小企業・小規模事業者のための無料の経営相談所","融資審査を専門に行う機関","有料の経営コンサルティング会社","商工会議所の別称"],answer:0,
+explain:"よろず支援拠点は<b>各都道府県に設置</b>された<b>無料</b>の経営相談所。何度でも相談でき、課題に応じ他の支援機関につなぐハブ機能を持ちます。"},
+{cat:"D",imp:3,q:"中小企業等協同組合法に基づく「事業協同組合」の設立要件として、最も適切なものはどれか。",
+choices:["2人以上の事業者の参加","4人以上の事業者の参加","10人以上の事業者の参加","30人以上の事業者の参加"],answer:1,
+explain:"事業協同組合は<b>4人以上</b>の事業者で設立できます（発起人4人以上）。共同購買・共同販売など相互扶助が目的です。"},
+{cat:"D",imp:3,q:"「認定経営革新等支援機関」に関する記述として、最も適切なものはどれか。",
+choices:["中小企業支援の専門知識や実務経験が一定レベル以上の者を国が認定する制度で、税理士・金融機関等が認定されている","都道府県が認定する営利法人に限られる","認定を受けられるのは弁護士のみである","支援機関の認定制度は廃止された"],answer:0,
+explain:"認定経営革新等支援機関は<b>国の認定</b>制度で、税理士・公認会計士・中小企業診断士・金融機関等が認定されています。各種計画申請のサポート役です。"},
+
+// ===== 第5章 金融・税制・共済（20問） =====
+{cat:"E",imp:5,q:"マル経融資（小規模事業者経営改善資金）の貸付限度額として、最も適切なものはどれか。",
+choices:["1,000万円","2,000万円","3,000万円","5,000万円"],answer:1,
+explain:"マル経融資の限度額は<b>2,000万円</b>。無担保・無保証人・低利という好条件とセットで、ほぼ毎年出題される超定番論点です。"},
+{cat:"E",imp:5,q:"マル経融資の利用要件に関する記述として、最も適切なものはどれか。",
+choices:["金融機関からの融資実績があること","商工会・商工会議所の経営指導を原則6ヶ月以上受けていること","担保として不動産を提供できること","保証人を2名以上立てられること"],answer:1,
+explain:"マル経は<b>商工会・商工会議所の経営指導（原則6ヶ月以上）</b>を受けた小規模事業者が対象で、<b>無担保・無保証人</b>で利用できます。「6ヶ月」が頻出数値。"},
+{cat:"E",imp:4,q:"マル経融資の資金の貸付を行う機関として、最も適切なものはどれか。",
+choices:["商工会議所","日本政策金融公庫","信用保証協会","中小企業基盤整備機構"],answer:1,
+explain:"経営指導は商工会・商工会議所が行い、実際の融資は<b>日本政策金融公庫</b>が行います。「推薦する機関」と「貸す機関」の区別がひっかけポイント。"},
+{cat:"E",imp:5,q:"小規模企業共済制度の掛金月額として、最も適切なものはどれか。",
+choices:["1,000円〜50,000円","1,000円〜70,000円","5,000円〜70,000円","5,000円〜200,000円"],answer:1,
+explain:"小規模企業共済の掛金は月<b>1,000円〜70,000円</b>（500円刻み）。経営セーフティ共済の「5,000円〜200,000円」との入れ替えが定番のひっかけです。"},
+{cat:"E",imp:4,q:"小規模企業共済制度に関する記述として、最も適切なものはどれか。",
+choices:["掛金は2分の1が所得控除の対象となる","掛金は全額が所得控除の対象となり、中小企業基盤整備機構が運営する","運営主体は日本政策金融公庫である","加入対象は法人の役員に限られる"],answer:1,
+explain:"小規模企業共済は経営者の退職金制度で、掛金は<b>全額所得控除</b>、運営は<b>中小企業基盤整備機構（中小機構）</b>。個人事業主も加入できます。"},
+{cat:"E",imp:5,q:"経営セーフティ共済（中小企業倒産防止共済）の掛金月額と積立限度額の組み合わせとして、最も適切なものはどれか。",
+choices:["掛金1,000円〜70,000円・積立限度400万円","掛金5,000円〜200,000円・積立限度800万円","掛金5,000円〜100,000円・積立限度600万円","掛金10,000円〜300,000円・積立限度1,000万円"],answer:1,
+explain:"経営セーフティ共済は掛金月<b>5,000円〜200,000円</b>、積立限度<b>800万円</b>。小規模企業共済（1,000円〜70,000円）との数値入れ替えに注意。"},
+{cat:"E",imp:4,q:"経営セーフティ共済の共済金貸付額の上限として、最も適切なものはどれか。",
+choices:["回収困難となった売掛金債権等の額と、掛金総額の10倍（最高8,000万円）のいずれか少ない額","掛金総額と同額","一律1億円","回収困難額の2分の1"],answer:0,
+explain:"貸付額は<b>「回収困難額」と「掛金総額の10倍（最高8,000万円）」のいずれか少ない額</b>。取引先の倒産後すぐに借り入れられる点が制度の肝です。"},
+{cat:"E",imp:3,q:"経営セーフティ共済の共済金貸付の条件に関する記述として、最も適切なものはどれか。",
+choices:["有担保・有保証人で、利子は年3%である","無担保・無保証人・無利子だが、貸付額の10分の1に相当する掛金が権利消滅する","無担保・無保証人だが高金利である","貸付には信用保証協会の保証が必要である"],answer:1,
+explain:"共済金貸付は<b>無担保・無保証人・無利子</b>。ただし借入額の<b>10分の1に相当する掛金の権利が消滅</b>する（実質的なコスト）点まで押さえると盤石です。"},
+{cat:"E",imp:4,q:"信用保証協会の保証限度額（一般保証）の組み合わせとして、最も適切なものはどれか。",
+choices:["普通保証1億円・無担保保証5,000万円","普通保証2億円・無担保保証8,000万円","普通保証3億円・無担保保証1億円","普通保証2億円・無担保保証1億円"],answer:1,
+explain:"一般保証の限度額は<b>普通保証2億円＋無担保保証8,000万円</b>。「2億・8,000万」のセットで暗記しましょう。"},
+{cat:"E",imp:3,q:"セーフティネット保証制度の説明として、最も適切なものはどれか。",
+choices:["取引先の倒産や災害等により経営の安定に支障が生じている中小企業者に対し、一般保証とは別枠で保証を行う制度","創業者専用の保証制度","大企業向けの保証制度","保証料が無料となる制度"],answer:0,
+explain:"セーフティネット保証は、倒産・災害・不況等の際に市区町村長の認定を受けて<b>一般保証とは別枠</b>で利用できる保証制度です。"},
+{cat:"E",imp:1,q:"わが国の信用補完制度に関する記述として、最も適切なものはどれか。",
+choices:["信用保証協会の保証債務は、日本政策金融公庫の信用保険によって再保険されている","信用保証協会は民間保険会社に再保険している","信用補完制度に再保険の仕組みはない","再保険は都道府県が行っている"],answer:0,
+explain:"信用保証協会の保証（信用保証）と、<b>日本政策金融公庫による信用保険</b>の二層構造を信用補完制度と呼びます。"},
+{cat:"E",imp:4,q:"中小企業投資促進税制の措置内容として、最も適切なものはどれか。",
+choices:["取得価額の50%特別償却または10%税額控除","取得価額の30%特別償却または7%税額控除（税額控除は資本金3,000万円以下等に限る）","即時償却のみ","20%税額控除のみ"],answer:1,
+explain:"中小企業投資促進税制は<b>30%特別償却または7%税額控除</b>の選択制。税額控除を使えるのは<b>資本金3,000万円以下</b>の法人等に限られる点が頻出のひっかけ。"},
+{cat:"E",imp:4,q:"中小企業者等の少額減価償却資産の取得価額の損金算入の特例に関する記述として、最も適切なものはどれか。",
+choices:["取得価額10万円未満の資産が対象で、上限はない","取得価額30万円未満の資産が対象で、年間合計300万円が限度である","取得価額50万円未満の資産が対象で、年間合計500万円が限度である","取得価額100万円未満の資産が対象である"],answer:1,
+explain:"少額減価償却資産の特例は<b>30万円未満</b>の資産を<b>年間合計300万円</b>まで全額損金算入できる制度。「30万・300万」のセットで暗記。"},
+{cat:"E",imp:4,q:"中小企業向け賃上げ促進税制に関する記述として、最も適切なものはどれか。",
+choices:["給与等支給額を前年度比1.5%以上増加させた場合、増加額の15%（上乗せ措置適用で最大45%）を税額控除でき、控除しきれない額は5年間繰越できる","賃上げ率にかかわらず一律10%の税額控除である","繰越控除は認められていない","対象は資本金10億円超の企業である"],answer:0,
+explain:"中小企業は<b>+1.5%で15%控除</b>、+2.5%・教育訓練費・くるみん等の上乗せで<b>最大45%</b>。赤字企業に配慮した<b>5年間の繰越控除</b>が中小企業向けの特徴です。"},
+{cat:"E",imp:3,q:"中小企業退職金共済制度（中退共）に関する記述として、最も適切なものはどれか。",
+choices:["従業員のための国の退職金制度で、新規加入時等に掛金の一部を国が助成する","経営者本人のための退職金制度である","加入できるのは製造業のみである","掛金は従業員が全額負担する"],answer:0,
+explain:"中退共は<b>従業員のための</b>退職金制度（掛金は事業主負担・国の助成あり）。<b>経営者のための小規模企業共済との区別</b>が定番の出題ポイントです。"},
+{cat:"E",imp:1,q:"独立行政法人中小企業基盤整備機構の業務として、最も適切でないものはどれか。",
+choices:["小規模企業共済・経営セーフティ共済の運営","中小企業大学校による人材育成","よろず支援拠点事業の全国本部機能","民間銀行への預金保険の提供"],answer:3,
+explain:"中小機構は<b>共済制度の運営・中小企業大学校・ファンド出資・共同工場整備</b>等を担います。預金保険は預金保険機構の業務です。"},
+{cat:"E",imp:3,q:"「経営者保証に関するガイドライン」の説明として、最も適切なものはどれか。",
+choices:["法的拘束力を持つ法律である","法的拘束力はないが、金融機関と経営者が自発的に尊重すべき自主的なルールである","違反すると刑事罰が科される","保証を全面的に禁止する規制である"],answer:1,
+explain:"経営者保証ガイドラインは<b>法的拘束力のない自主ルール</b>ですが、一定要件下での保証なし融資や、事業承継時の「二重徴求」の原則禁止などの指針を示しています。"},
+{cat:"E",imp:2,q:"有限責任事業組合（LLP）の特徴として、最も適切なものはどれか。",
+choices:["法人格を持ち、法人税が課税される","法人格を持たず、構成員課税（パススルー課税）が適用され、出資者全員が有限責任である","出資者は無限責任を負う","設立には10人以上の出資者が必要である"],answer:1,
+explain:"LLPは<b>法人格なし・構成員課税・全員有限責任</b>が3大特徴。内部自治も柔軟で、共同研究開発などに活用されます。合同会社（LLC・法人格あり）との対比が頻出。"},
+{cat:"E",imp:2,q:"中小企業等協同組合法に基づく「企業組合」の説明として、最も適切なものはどれか。",
+choices:["4人以上の個人が設立でき、法人格を有し、組合員自らが組合の事業に従事する組織である","事業者のみが加入できる組合である","法人格を持たない任意団体である","設立に100人以上の組合員が必要である"],answer:0,
+explain:"企業組合は<b>個人4人以上</b>で設立できる<b>法人格のある</b>組織で、組合員が自ら事業に従事するのが特徴。個人の創業手段としても活用されます。"},
+{cat:"E",imp:3,q:"日本政策金融公庫の「新規開業・スタートアップ支援資金」など創業融資に関する近年の傾向として、最も適切なものはどれか。",
+choices:["創業融資には必ず自己資金要件と保証人が必要である","無担保・無保証人で利用できる創業融資が拡充されている","創業融資制度は廃止された","融資対象は法人に限られる"],answer:1,
+explain:"日本公庫の創業融資は<b>無担保・無保証人</b>での利用が基本となり、限度額等も拡充傾向。開業率向上（現状3.9%）に向けた政策の一環です。"}
+];
+/*Q-END*/
+
+/* =========================================================
+   ロジック
+========================================================= */
+const CATS = {A:"構造データ・定義", B:"中小企業の動向（白書）", C:"小規模企業・共通価値", D:"中小企業政策・取引適正化", E:"金融・税制・共済"};
+const KEYS = ["ア","イ","ウ","エ","オ"];
+const app = document.getElementById("app");
+const progressLabel = document.getElementById("progressLabel");
+const progressFill = document.getElementById("progressFill");
+
+let pool = [];     // 出題対象（QUESTIONSのindex配列）
+let current = 0;
+let results = [];
+let selCat = "ALL";
+let selImp = 1;
+
+function stars(n){
+  let s = "";
+  for(let i=1;i<=5;i++) s += i<=n ? "★" : '<span class="dim">★</span>';
+  return s;
+}
+function countPool(cat,imp){
+  return QUESTIONS.filter((q,i)=>(cat==="ALL"||q.cat===cat)&&q.imp>=imp).length;
+}
+
+function renderStart(){
+  progressLabel.textContent = "出題設定";
+  progressFill.style.width = "0%";
+  const catBtns = ['<button class="opt on" data-cat="ALL">全分野</button>']
+    .concat(Object.keys(CATS).map(k=>`<button class="opt" data-cat="${k}">${CATS[k]}</button>`)).join("");
+  app.innerHTML = `
+    <div class="start-card">
+      <div class="start-title">出題範囲を選んでください</div>
+      <div class="start-lead">全100問。重要度（★1〜5）で絞り込みもできます。直前期は「★5のみ」がおすすめです。</div>
+      <div class="opt-label">分野</div>
+      <div class="opt-grid" id="catGrid">${catBtns}</div>
+      <div class="opt-label">重要度</div>
+      <div class="opt-grid" id="impGrid">
+        <button class="opt on" data-imp="1">すべて</button>
+        <button class="opt" data-imp="3">★3以上</button>
+        <button class="opt" data-imp="4">★4以上</button>
+        <button class="opt" data-imp="5">★5のみ</button>
+      </div>
+      <button class="start-btn" id="startBtn">演習をはじめる</button>
+      <div class="start-count" id="startCount"></div>
+    </div>
+  `;
+  const updateCount = ()=>{
+    document.getElementById("startCount").textContent = `この条件での出題数：${countPool(selCat,selImp)}問`;
+  };
+  document.querySelectorAll("#catGrid .opt").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll("#catGrid .opt").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); selCat = b.dataset.cat; updateCount();
+  }));
+  document.querySelectorAll("#impGrid .opt").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll("#impGrid .opt").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); selImp = parseInt(b.dataset.imp,10); updateCount();
+  }));
+  document.getElementById("startBtn").addEventListener("click",()=>{
+    pool = QUESTIONS.map((q,i)=>i).filter(i=>(selCat==="ALL"||QUESTIONS[i].cat===selCat)&&QUESTIONS[i].imp>=selImp);
+    if(pool.length===0){ alert("この条件に該当する問題がありません。"); return; }
+    current = 0; results = [];
+    renderQuestion();
+  });
+  updateCount();
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[pool[current]];
+  progressLabel.textContent = `問 ${current+1} / ${pool.length}`;
+  progressFill.style.width = `${(current/pool.length)*100}%`;
+  app.innerHTML = `
+    <div class="qcard">
+      <div class="q-meta">
+        <span class="q-eyebrow">第 ${current+1} 問</span>
+        <span class="q-cat">${CATS[q.cat]}</span>
+        <span class="q-imp">重要度 ${stars(q.imp)}</span>
+      </div>
+      <p class="q-text">${q.q}</p>
+      <div class="choices">
+        ${q.choices.map((c,i)=>`
+          <button class="choice" data-i="${i}">
+            <span class="key">${KEYS[i]}</span><span>${c}</span>
+          </button>`).join("")}
+      </div>
+      <div id="explainSlot"></div>
+    </div>
+  `;
+  app.querySelectorAll(".choice").forEach(btn=>{
+    btn.addEventListener("click",()=>answer(parseInt(btn.dataset.i,10)));
+  });
+  window.scrollTo({top:0});
+}
+
+function answer(picked){
+  const q = QUESTIONS[pool[current]];
+  const correct = picked === q.answer;
+  results[current] = correct;
+  app.querySelectorAll(".choice").forEach((btn,i)=>{
+    btn.disabled = true;
+    if(i === q.answer){
+      btn.classList.add("is-correct");
+      btn.insertAdjacentHTML("beforeend",'<span class="stamp ok" aria-hidden="true">○</span>');
+    }else if(i === picked){
+      btn.classList.add("is-wrong");
+      btn.insertAdjacentHTML("beforeend",'<span class="stamp ng" aria-hidden="true">×</span>');
+    }else{
+      btn.classList.add("is-dim");
+    }
+  });
+  const isLast = current === pool.length - 1;
+  document.getElementById("explainSlot").innerHTML = `
+    <div class="explain ${correct ? "ok" : "ng"}">
+      <div class="verdict">${correct ? "○ 正解" : "× 不正解"}<span style="font-size:13px;font-weight:500;color:var(--ink-soft)">正答：${KEYS[q.answer]}</span></div>
+      <div class="explain-body">${q.explain}</div>
+    </div>
+    <button class="next-btn" id="nextBtn">${isLast ? "結果を見る" : "次の問題へ"}</button>
+  `;
+  progressFill.style.width = `${((current+1)/pool.length)*100}%`;
+  document.getElementById("nextBtn").addEventListener("click",()=>{
+    if(isLast){ renderResult(); } else { current++; renderQuestion(); }
+  });
+  document.getElementById("nextBtn").focus({preventScroll:true});
+}
+
+function renderResult(){
+  const score = results.filter(Boolean).length;
+  const total = pool.length;
+  const rate = score/total;
+  const msg = rate === 1 ? "全問正解です。本番も自信を持って！"
+            : rate >= .7 ? "合格圏内の正答率です。×の問題を重点復習しましょう。"
+            : "まずは解説を読み込み、★5の問題から固め直しましょう。";
+  progressLabel.textContent = `全 ${total} 問 完了`;
+  progressFill.style.width = "100%";
+  app.innerHTML = `
+    <div class="result-card">
+      <div class="result-label">成績</div>
+      <div class="result-score">${score}<small> / ${total} 問正解</small></div>
+      <div class="result-msg">${msg}</div>
+      <div class="review">
+        ${pool.map((qi,i)=>{
+          const q = QUESTIONS[qi];
+          return `<div class="review-item ${results[i] ? "ok" : "ng"}">
+            <span class="mark">${results[i] ? "○" : "×"}</span>
+            <span>第${i+1}問（${stars(q.imp).replace(/<[^>]*>/g,"")}）　${q.q.slice(0,36)}${q.q.length>36?"…":""}</span>
+          </div>`;
+        }).join("")}
+      </div>
+      <button class="retry-btn" id="retryBtn">出題設定に戻る</button>
+    </div>
+  `;
+  document.getElementById("retryBtn").addEventListener("click", renderStart);
+}
+
+renderStart();
+</script>
+</body>
+</html>
